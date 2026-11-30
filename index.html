@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebXR Quest 3 – Hand Tracking Locomotion (1:70 Scale)</title>
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <!-- Pinned ES Module Import Map for Three.js & MediaPipe Tasks Vision -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/vision_bundle.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fullscreen WebGL Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Top Control Bar -->
+  <header class="hud-header">
+    <div class="brand">
+      <h1>WebXR 1:70 Architectural Walk</h1>
+      <span class="badge">Quest 3 &amp; Desktop Hand Tracking</span>
+    </div>
+    <div class="controls">
+      <button id="btn-enter-vr" class="btn btn-primary" disabled>Checking VR...</button>
+      <button id="btn-start-cam" class="btn btn-secondary">Start Camera</button>
+      <button id="btn-stop-cam" class="btn btn-secondary" disabled>Stop Camera</button>
+      <button id="btn-reset-pos" class="btn btn-ghost">Reset Position</button>
+    </div>
+  </header>
+
+  <!-- Notification / Error Banner -->
+  <div id="status-banner" class="status-banner hidden" role="alert"></div>
+
+  <!-- Debug & Telemetry Panel -->
+  <aside class="debug-panel" aria-label="Telemetry Debug Panel">
+    <h2>Telemetry &amp; State</h2>
+    <dl class="telemetry-grid">
+      <dt>XR Session</dt>
+      <dd id="stat-xr">Inactive (Desktop)</dd>
+
+      <dt>Hand Tracking</dt>
+      <dd id="stat-tracking">Idle</dd>
+
+      <dt>Active Hand</dt>
+      <dd id="stat-hand">None</dd>
+
+      <dt>Active Gesture</dt>
+      <dd id="stat-gesture" class="highlight">NONE</dd>
+
+      <dt>Forward Speed</dt>
+      <dd id="stat-fwd-speed">0.00 m/s</dd>
+
+      <dt>Rotation Speed</dt>
+      <dd id="stat-rot-speed">0.0 deg/s</dd>
+
+      <dt>Model Scale</dt>
+      <dd id="stat-scale">1:70 (Eye: 1.60m / 0.0229u)</dd>
+
+      <dt>Frame Rate</dt>
+      <dd id="stat-fps">0 FPS</dd>
+    </dl>
+
+    <div class="legend">
+      <h3>Pinch Controls</h3>
+      <ul>
+        <li><span class="dot dot-walk"></span><strong>Thumb + Index:</strong> Walk Forward</li>
+        <li><span class="dot dot-right"></span><strong>Thumb + Pinky:</strong> Turn Right</li>
+        <li><span class="dot dot-left"></span><strong>Thumb + Ring:</strong> Turn Left</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Desktop Webcam & MediaPipe Landmark Overlay -->
+  <div id="webcam-wrapper" class="webcam-wrapper hidden">
+    <video id="webcam-video" autoplay playsinline muted></video>
+    <canvas id="webcam-overlay"></canvas>
+    <div class="webcam-label">Desktop Hand Landmarker</div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
